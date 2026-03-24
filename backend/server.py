@@ -677,23 +677,31 @@ async def process_inbox_item(
     lead_dict["matched_properties"] = [m["property_id"] for m in matches[:5]]
     lead_dict["match_scores"] = {m["property_id"]: m["score"] for m in matches[:5]}
     
-    # Save lead
-    await db.leads.insert_one(lead_dict)
+    # Save lead (copy to avoid _id mutation)
+    lead_to_save = lead_dict.copy()
+    await db.leads.insert_one(lead_to_save)
     
     # Update inbox item
     inbox_item.processed = True
     inbox_item.extracted_lead_id = lead.id
-    await db.inbox.insert_one(inbox_item.model_dump())
+    inbox_to_save = inbox_item.model_dump()
+    await db.inbox.insert_one(inbox_to_save)
+    
+    # Clean response (remove any _id that MongoDB might have added)
+    response_lead = {k: v for k, v in lead_dict.items() if k != "_id"}
     
     # Broadcast to connected users
-    await manager.broadcast({
-        "type": "new_lead",
-        "lead": lead_dict,
-        "matches": matches[:3]
-    })
+    try:
+        await manager.broadcast({
+            "type": "new_lead",
+            "lead": response_lead,
+            "matches": matches[:3]
+        })
+    except Exception as e:
+        logger.warning(f"WebSocket broadcast failed: {e}")
     
     return {
-        "lead": lead_dict,
+        "lead": response_lead,
         "extracted_data": extracted_data,
         "is_duplicate": lead_data.get("is_duplicate", False),
         "duplicate_of": lead_data.get("duplicate_of"),
@@ -770,10 +778,15 @@ async def create_lead(lead_data: LeadCreate, current_user: dict = Depends(get_cu
     lead_dict["ai_suggested_action"] = scoring["action"]
     lead_dict["ai_conversion_probability"] = scoring["probability"]
     
-    await db.leads.insert_one(lead_dict)
+    # Save to DB (copy to avoid _id mutation)
+    lead_to_save = lead_dict.copy()
+    await db.leads.insert_one(lead_to_save)
     
-    # Broadcast new lead
-    await manager.broadcast({"type": "new_lead", "lead": lead_dict})
+    # Broadcast new lead (with try/except to not break on WS errors)
+    try:
+        await manager.broadcast({"type": "new_lead", "lead": lead_dict})
+    except Exception as e:
+        logger.warning(f"WebSocket broadcast failed: {e}")
     
     return Lead(**lead_dict)
 
@@ -1069,7 +1082,9 @@ async def create_property(property_data: PropertyCreate, current_user: dict = De
     if prop_dict["city"] and prop_dict["city"] not in prop_dict.get("zones", []):
         prop_dict.setdefault("zones", []).append(prop_dict["city"])
     
-    await db.properties.insert_one(prop_dict)
+    # Save to DB (copy to avoid _id mutation)
+    prop_to_save = prop_dict.copy()
+    await db.properties.insert_one(prop_to_save)
     
     # Find matching leads and notify
     leads = await db.leads.find({"status": {"$nin": ["won", "lost"]}}, {"_id": 0}).to_list(100)
@@ -1077,14 +1092,17 @@ async def create_property(property_data: PropertyCreate, current_user: dict = De
         score, reasons = calculate_property_match_score(lead, prop_dict)
         if score >= 70:
             # High match - notify via WebSocket
-            await manager.broadcast({
-                "type": "property_match",
-                "lead_id": lead["id"],
-                "lead_name": f"{lead['first_name']} {lead['last_name']}",
-                "property": prop_dict,
-                "match_score": score,
-                "reasons": reasons
-            })
+            try:
+                await manager.broadcast({
+                    "type": "property_match",
+                    "lead_id": lead["id"],
+                    "lead_name": f"{lead['first_name']} {lead['last_name']}",
+                    "property": prop_dict,
+                    "match_score": score,
+                    "reasons": reasons
+                })
+            except Exception as e:
+                logger.warning(f"WebSocket broadcast failed: {e}")
     
     return Property(**prop_dict)
 
