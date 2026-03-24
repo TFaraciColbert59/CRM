@@ -1,0 +1,157 @@
+{
+  "project_name": "Invisible Intelligence CRM",
+  "design_philosophy": {
+    "name": "Swiss Functionalism 2.0",
+    "core_principles": [
+      "Content is King: Data is the interface.",
+      "The 5-Second Rule: Information must be digestible instantly.",
+      "Invisible Intelligence: AI does the work; the UI shows the results.",
+      "Scale-Free: Works for 1 agent or 100."
+    ],
+    "vibe": "Objective, Precision, High-Value, Architectural."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Public Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "display": "text-6xl tracking-tighter font-bold",
+      "h1": "text-4xl tracking-tight font-semibold",
+      "h2": "text-3xl tracking-tight font-medium",
+      "h3": "text-2xl tracking-tight font-medium",
+      "body_lg": "text-lg leading-relaxed",
+      "body": "text-base leading-relaxed text-slate-600",
+      "caption": "text-sm text-slate-400 font-medium uppercase tracking-widest"
+    },
+    "installation_instructions": "Add '@fontsource/manrope', '@fontsource/public-sans', and '@fontsource/jetbrains-mono' via yarn."
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFFFF",
+      "foreground": "#0F172A",
+      "primary": "#0F172A", 
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#0F172A",
+      "muted": "#F8FAFC",
+      "muted_foreground": "#64748B",
+      "accent": "#FF3B30",
+      "border": "#E2E8F0",
+      "success": "#10B981",
+      "warning": "#F59E0B"
+    },
+    "usage_rules": [
+      "NO GRADIENTS: Use flat colors only.",
+      "High Contrast: Text must always pass APCA contrast checks.",
+      "Semantic Color: Use Red only for alerts/destructive. Use Black for primary actions."
+    ]
+  },
+  "layout_and_grid": {
+    "container_max_width": "1600px",
+    "grid_system": "grid grid-cols-12 gap-6",
+    "spacing_scale": {
+      "section_padding": "py-16 px-8 md:px-12",
+      "component_padding": "p-6",
+      "element_gap": "gap-4"
+    },
+    "bento_grid_rules": [
+      "Avoid equal-sized squares. Create hierarchy.",
+      "Use col-span-X to emphasize importance.",
+      "Fill the screen height where possible (h-full)."
+    ]
+  },
+  "components": {
+    "buttons": {
+      "style": "rounded-sm font-medium tracking-wide transition-all active:scale-95",
+      "primary": "bg-primary text-white hover:bg-slate-800 shadow-none",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-slate-200",
+      "ghost": "hover:bg-slate-100 text-slate-700",
+      "destructive": "bg-red-600 text-white hover:bg-red-700"
+    },
+    "cards": {
+      "style": "bg-white border border-slate-200 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-200 p-6",
+      "header_style": "flex flex-col space-y-1.5 pb-4 border-b border-slate-100 mb-4",
+      "title_style": "font-semibold leading-none tracking-tight",
+      "content_style": "text-sm text-slate-600"
+    },
+    "inputs": {
+      "style": "flex h-10 w-full rounded-md border border-slate-300 bg-transparent px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "navigation": {
+      "sidebar": "fixed left-0 top-0 h-full w-64 border-r border-slate-200 bg-white p-6 flex flex-col z-50",
+      "navbar": "sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur-xl px-6 py-4 flex items-center justify-between"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "shadow-sm",
+    "borders": "border border-slate-200",
+    "radius": "rounded-lg",
+    "motion": {
+      "hover": "transition-all duration-200 ease-out",
+      "enter": "animate-in fade-in zoom-in-95 duration-300"
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5px; size: 20px"
+    },
+    "images": {
+      "hero_architecture": [
+        "https://images.unsplash.com/photo-1759369484998-eef1942f27e7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwbHV4dXJ5JTIwaG9tZSUyMGFyY2hpdGVjdHVyZSUyMGludGVyaW9yJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzc0MzQ3MjUyfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      ],
+      "property_listings": [
+        "https://images.unsplash.com/photo-1766603636700-e9d80473f40f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwbHV4dXJ5JTIwaG9tZSUyMGFyY2hpdGVjdHVyZSUyMGludGVyaW9yJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzc0MzQ3MjUyfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1766603636584-38baba9fcfd4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwbHV4dXJ5JTIwaG9tZSUyMGFyY2hpdGVjdHVyZSUyMGludGVyaW9yJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzc0MzQ3MjUyfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1758448756207-54505680d130?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBtaW5pbWFsaXN0JTIwbHV4dXJ5JTIwaG9tZSUyMGFyY2hpdGVjdHVyZSUyMGludGVyaW9yJTIwZXh0ZXJpb3J8ZW58MHx8fHwxNzc0MzQ3MjUyfDA&ixlib=rb-4.1.0&q=85",
+         "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      ],
+      "avatars": [
+        "https://images.unsplash.com/photo-1752118465196-6d7b70ec28a6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMGRpdmVyc2V8ZW58MHx8fHwxNzc0MzQ3MjU0fDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1730851357916-3802b6405271?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjByZWFsJTIwZXN0YXRlJTIwYWdlbnQlMjBwb3J0cmFpdCUyMGRpdmVyc2V8ZW58MHx8fHwxNzc0MzQ3MjU0fDA&ixlib=rb-4.1.0&q=85"
+      ]
+    }
+  },
+  "universal_guidelines": [
+    "NEVER use gradients for backgrounds. Use solid colors or subtle patterns.",
+    "Do NOT use 'Inter' for Headings. Use 'Manrope'.",
+    "Use 2x more padding than usual.",
+    "Data-TestID is MANDATORY for all interactive elements.",
+    "Use 'sonner' for toasts.",
+    "Export components as named exports.",
+    "Use 'lucide-react' for icons."
+  ],
+  "page_specific_instructions": {
+    "login": {
+      "layout": "Split screen (50/50 on desktop).",
+      "left": "LoginForm centered, large typography 'Invisible Intelligence'.",
+      "right": "Full height architectural image, object-cover."
+    },
+    "dashboard": {
+      "layout": "Bento Grid (Sidebar + Main Content).",
+      "header": "Welcome message with AI summary of the day.",
+      "widgets": ["KPI Cards (Revenue, Deals)", "Recent Activity Feed (Text-based)", "Pipeline Mini-View", "Upcoming Tasks"].join(", ")
+    },
+    "properties_list": {
+      "layout": "Grid of Cards (3 cols).",
+      "filters": "Sidebar or Top Bar with 'Select' components.",
+      "card_style": "Image top (aspect-video), Content bottom. Price bold."
+    },
+    "pipeline": {
+      "layout": "Kanban Board.",
+      "column_style": "bg-slate-50/50 rounded-lg p-4 h-full",
+      "card_style": "bg-white p-4 rounded shadow-sm border border-slate-200 mb-3 cursor-pointer hover:border-slate-400"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: yarn add @fontsource/manrope @fontsource/public-sans @fontsource/jetbrains-mono",
+    "2. CONFIGURE TAILWIND: Update theme.fontFamily to use Manrope (sans) and Public Sans (body).",
+    "3. IMPLEMENT LAYOUT: Create a Shell/Layout component with the Sidebar.",
+    "4. BUILD DASHBOARD: Implement the Bento Grid layout first.",
+    "5. USE SHADCN: Heavily customize Shadcn components to match the 'Swiss Functionalism' style (square corners, no shadows on inputs).",
+    "6. ADD MOCK DATA: Use realistic real estate data for the initial build."
+  ]
+}
