@@ -1,34 +1,134 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* CRM Immobilier - Invisible Intelligence */
+
+/* Animation utilities */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.App-link {
-    color: #61dafb;
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
 }
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Staggered animations */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.2s ease-out;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Bento grid layouts */
+.bento-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+/* Active navigation state */
+.nav-item-active {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+/* Property card image */
+.property-image {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Pipeline column */
+.pipeline-column {
+  min-height: 400px;
+}
+
+/* KPI Card */
+.kpi-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-new { background-color: #dbeafe; color: #1e40af; }
+.status-contacted { background-color: #fef3c7; color: #92400e; }
+.status-qualified { background-color: #d1fae5; color: #065f46; }
+.status-negotiation { background-color: #fce7f3; color: #9d174d; }
+.status-won { background-color: #10b981; color: white; }
+.status-lost { background-color: #ef4444; color: white; }
+
+/* Transaction status */
+.transaction-prospect { background-color: #e0e7ff; color: #3730a3; }
+.transaction-visit_scheduled { background-color: #fef3c7; color: #92400e; }
+.transaction-offer_made { background-color: #dbeafe; color: #1e40af; }
+.transaction-negotiation { background-color: #fce7f3; color: #9d174d; }
+.transaction-contract_signed { background-color: #d1fae5; color: #065f46; }
+.transaction-completed { background-color: #10b981; color: white; }
+.transaction-cancelled { background-color: #f3f4f6; color: #6b7280; }
+
+/* Property status */
+.property-available { background-color: #d1fae5; color: #065f46; }
+.property-under_contract { background-color: #fef3c7; color: #92400e; }
+.property-sold { background-color: #e0e7ff; color: #3730a3; }
+.property-rented { background-color: #dbeafe; color: #1e40af; }
+
+/* AI Score indicator */
+.ai-score {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.ai-score-high { background-color: #d1fae5; color: #065f46; }
+.ai-score-medium { background-color: #fef3c7; color: #92400e; }
+.ai-score-low { background-color: #fee2e2; color: #991b1b; }

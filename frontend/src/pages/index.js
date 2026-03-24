@@ -1,0 +1,9 @@
+export { LoginPage } from './LoginPage';
+export { RegisterPage } from './RegisterPage';
+export { DashboardPage } from './DashboardPage';
+export { LeadsPage } from './LeadsPage';
+export { InboxPage } from './InboxPage';
+export { PropertiesPage } from './PropertiesPage';
+export { TransactionsPage } from './TransactionsPage';
+export { CommunicationsPage } from './CommunicationsPage';
+export { SettingsPage } from './SettingsPage';
